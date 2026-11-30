@@ -1,6 +1,6 @@
 name: deploy
 
-# Every push to trunk deploys staging, but only if CI on that same commit
+# Every push to main deploys staging, but only if CI on that same commit
 # passed: `workflow_run` fires when the ci workflow finishes, and the job below
 # checks the conclusion. Deploying a red commit is how staging stops being a
 # place you can trust.
@@ -8,9 +8,9 @@ on:
   workflow_run:
     workflows: [ci]
     types: [completed]
-    branches: [trunk]
+    branches: [main]
   # Lets you deploy by hand from the Actions tab without a laptop checkout.
-  # Staging is what a green push to trunk deploys; production is only ever
+  # Staging is what a green push to main deploys; production is only ever
   # manual, because a merge should never reach real subscribers by itself.
   workflow_dispatch:
     inputs:
@@ -40,11 +40,11 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch'
       || (github.event.workflow_run.conclusion == 'success'
-          && github.event.workflow_run.head_branch == 'trunk')
+          && github.event.workflow_run.head_branch == 'main')
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: trunk
+          ref: main
           fetch-depth: 0
 
       # The deploy runs the repository's own script on the server, so this step

@@ -53,3 +53,6 @@ bakmark-footage/
 # editor temp/autosave
 *.mlt.autosave
 *~
+
+# git worktrees the agent harness creates (git worktree add .worktrees/<name>)
+.worktrees/

@@ -5,7 +5,7 @@
 #   BAKMARK_ENV=production ./deploy.sh   # production, from your machine
 #   ./deploy.sh --local                  # ON the server, deploy this checkout
 #
-# GitHub Actions runs the same script with --local after checking out trunk, so
+# GitHub Actions runs the same script with --local after checking out main, so
 # there is one deploy path and not two that can drift. If Actions is down, the
 # first form still works: identical code, run from your laptop.
 #
@@ -80,7 +80,7 @@ MAIL_FROM="${MAIL_FROM:-Bakmark <noreply@news.bakmark.nl>}"
 MAIL_ENVELOPE_FROM="${MAIL_ENVELOPE_FROM:-bounce@bakmark.nl}"
 HEALTH_URL="${BAKMARK_HEALTH_URL:-http://127.0.0.1:$PORT/}"
 HEALTH_TRIES="${BAKMARK_HEALTH_TRIES:-30}"
-BRANCH="${BAKMARK_BRANCH:-trunk}"
+BRANCH="${BAKMARK_BRANCH:-main}"
 
 # The visit counter. Not per environment: one dashboard holds a website per
 # hostname, and one stack serves both. Provisioning creates the data directory

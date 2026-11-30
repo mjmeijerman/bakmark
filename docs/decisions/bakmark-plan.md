@@ -417,7 +417,7 @@ The pages that argue *why this site exists* are the ones a non-Dutch reader has 
 
 **Why this is not optional here.** The site is six JSON recipes rendered by arithmetic: scaling factors, component units, nested yields, a print view that must match the screen. Every class of bug found by hand this week was that class — totals that did not add up because one number was typed and the others were summed, the same failure listed under two parts, `ml` and `tl` left in a data file, a form that answered "saved" and stored nothing. A person reading a diff does not catch those. A test does, every time, for free.
 
-**What the pipeline runs on every pull request** (GitHub Actions, required status checks on `trunk`):
+**What the pipeline runs on every pull request** (GitHub Actions, required status checks on `main`):
 
 | Check | What it proves |
 |---|---|
@@ -430,7 +430,7 @@ The pages that argue *why this site exists* are the ones a non-Dutch reader has 
 | Navigation | Every internal link and every `hreflang` alternate resolves; no Dutch route without its `/en` twin and the reverse; no orphan page. |
 | Print | A PDF of one composed and one single-part recipe builds; no interactive controls on it; ingredient groups stay whole; the page count stays within the agreed budget. |
 
-**Rules that make it worth having.** The pipeline runs the same commands locally (`npm test` does everything the pipeline does), so "it passes on my machine" and "it passes in CI" cannot diverge. A failing check is fixed, never skipped or `--force`d through: the branch protection requires the checks on `trunk`, and deleting a test to unblock a merge is the one change that always gets a second pair of eyes.
+**Rules that make it worth having.** The pipeline runs the same commands locally (`npm test` does everything the pipeline does), so "it passes on my machine" and "it passes in CI" cannot diverge. A failing check is fixed, never skipped or `--force`d through: the branch protection requires the checks on `main`, and deleting a test to unblock a merge is the one change that always gets a second pair of eyes.
 
 **Rejected:** running only the build (it catches syntax, not a wrong number); coverage targets as a goal (a number that says nothing about whether the recipe maths is right); visual snapshot tests of every page (they fail on every font hinting change and get rubber-stamped); testing by hand before deploy (that is what produced the bugs listed above); a paid CI plan (public repo, the free tier runs all of this).
 

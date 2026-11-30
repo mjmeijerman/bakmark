@@ -285,9 +285,9 @@ and the data directory with the right owner. This repo only ships the app.
 ./deploy.sh     # one command, from your machine
 ```
 
-It fetches `trunk`, builds the image on the server, swaps the container, and
+It fetches `main`, builds the image on the server, swaps the container, and
 rolls back if the new one never answers. GitHub Actions runs the same script
-after every green push to `trunk`, so there is one deploy path and not two that
+after every green push to `main`, so there is one deploy path and not two that
 can drift. If Actions is down, `./deploy.sh` still works.
 
 The subscriber list lives in `/var/lib/bakmark-staging` on the host, so a bad

@@ -13,6 +13,6 @@ A copy change is not finished until both are edited. `tests/recipes.test.mjs` fa
 
 ## Everything else
 
-- Never commit to `trunk`. Branch, push, open a PR, squash-merge.
+- Never commit to `main`. Branch, push, open a PR, squash-merge.
 - `npm test` before pushing; it builds the site first, so a broken Astro template fails there and not in production.
 - Footage, renders and Shotcut projects live in `~/bakmark-footage`, never in the checkout. A repo must stay safe to delete.

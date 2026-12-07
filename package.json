@@ -23,10 +23,10 @@
 		"test:mail": "npm run build && node --test tests/email-render.test.mjs"
 	},
 	"dependencies": {
-		"@astrojs/node": "^11.1.14",
-		"@astrojs/sitemap": "^3.7.6",
-		"astro": "^7.4.13",
-		"nodemailer": "^10.6.0",
+		"@astrojs/node": "^11.1.15",
+		"@astrojs/sitemap": "^3.7.7",
+		"astro": "^7.4.14",
+		"nodemailer": "^10.6.3",
 		"qrcode-generator": "^2.0.4"
 	},
 	"devDependencies": {
